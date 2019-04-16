@@ -229,3 +229,12 @@ Items under the same bullet can be done in parallel
 Jane Street will then port all of its ppx rewriters to `ppxlib-v1`,
 and we hope that open source developers will find the new stability
 guarantee offered by `ppxlib-v1` attractive enough to switch to it.
+
+Third party tools such a reason
+-------------------------------
+
+In addition to ppx rewriters, there are other tools that currently
+rely on the concrete types of the AST, such as Reason. The plan to
+accomodate these tools is to provide conversion functions between the
+version of the AST they are currently using and the stable AST. Then,
+if possible they should switch and use the stable AST directly.
