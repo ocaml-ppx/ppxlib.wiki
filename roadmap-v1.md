@@ -23,7 +23,7 @@ follow what's happening, understand how this work will affect them and
 what benefit they can expect from it.
 
 If you have any questions or concerns about this plan, please contact
-@diml.
+[Jeremie Dimino](https://github.com/diml).
 
 Backward compatiblity
 ---------------------
