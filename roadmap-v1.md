@@ -175,8 +175,7 @@ The new dependencies will be:
 #### Dropping the dependency on ocaml-migrate-parsetree
 
 This means that users will not be able to mix ppx rewriters based on
-`ocaml-migrate-parsetree` and `ppxlib-v1`. This is expected as we
-expect that `ocaml-migrate-parsetree` will eventually disappear.
+`ocaml-migrate-parsetree` and `ppxlib-v1`.
 
 #### Dropping the dependency on ppx_derivers
 
@@ -226,3 +225,7 @@ Items under the same bullet can be done in parallel
 - rename the `ppxlib` library to `ppxlib-v1.unstable`
 - write the `Ppxlib_v1` API
 - release `ppxlib-v1` 1.0.0
+
+Jane Street will then port all of its ppx rewriters to `ppxlib-v1`,
+and we hope that open source developers will find the new stability
+guarantee offered by `ppxlib-v1` attractive enough to switch to it.
