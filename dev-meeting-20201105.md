@@ -15,6 +15,6 @@ Sonja is still working on Aslib. We've discussed the central types of the `Locat
 
 The bisect_ppx port still depends on having access to `Location.input_name` - Sonja will work on that next week by adding a `context` argument to the `register` callbacks - and the buckle script support Nathan is working on.
 
-Carl started updating the Jane Street PPX's to OMP2. It's almost done. It will eventually need bisect_ppx relying on OMP2/ppxlib as well. That's not blocking for the Jane Street CI, but other people might use it. He's also working on porting ppx_import to ppxlib. One test is broken; it needs to be ported to ppx_deriving.
+Carl started updating the Jane Street PPX's to OMP2. It's almost done. It will eventually need bisect_ppx relying on OMP2/ppxlib as well. That's not blocking for the Jane Street CI, but other people might use it. He's also working on porting ppx_import to ppxlib. One test is broken; it needs to be ported from ppx_deriving to ppxlib.
 
 For the immediate future, we will prioritise the various small features on ppxlib over Astlib that come up porting other projects to ppxlib. We'll try to wrap them up before winter.
