@@ -5,6 +5,7 @@ Dev meetings
 
 We have a video conference meeting every week.
 
+- [26/11/2020](dev-meeting-20201126)
 - [19/11/2020](dev-meeting-20201119)
 - [05/11/2020](dev-meeting-20201105)
 - [30/10/2020](dev-meeting-20201030)
