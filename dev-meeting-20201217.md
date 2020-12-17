@@ -5,6 +5,7 @@ Present at the meeting:
 ## Current plan
 
 - Sonja adds bucklescript support
+- Nathan and Sonja get the ocaml-ci to pass
 
 ## Meeting notes
 
