@@ -19,7 +19,7 @@ Nathan and Sonja started the upgrade to the 4.12 AST internally. They fixed the 
 We've been setting up a github project to better track the progress of the upgrade this time and prevent that from happening again as best as we can.
 Next step is to look into non-JaneStreet reverse dependencies, send all required patches upstream and then proceed with the actual release of ppxlib.0.22.0.
 
-We'll work on automating this process further to make it simpler and faster. Eventually we'd like to enforce a set of rules maintainers should follow to benefit from those upgrades. This could be checked in a central repository listing all such packages where maintainers could register there packages and have a CI verify every register package continously follows those rules.
+We'll work on automating this process further to make it simpler and faster. Eventually we'd like to enforce a set of rules maintainers should follow to benefit from those upgrades. This could be checked in a central repository listing all such packages where maintainers could register there packages and have a CI verify every registered package continously follows those rules.
 It's probably best to refine the tooling for at least another compiler release first to figure out a sensible set of rules and the initial set of packages that will benefit from the upgrades.
 
 We also talked about MDX which hasn't finished upgrading from omp1 to ppxlib. The port PR seems to be stuck and it's pretty high priority to unblock it as it's preventing JaneStreet from upgrading to omp2 and the latest ppxlib. Nathan will look into this.
