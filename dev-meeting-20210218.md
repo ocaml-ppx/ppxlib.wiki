@@ -17,3 +17,5 @@ Sonja has worked on Astlib. Rebasing it over master revealed two problems: one, 
 Sonja has also started getting rid of ppxlib's uses of the compiler-lib's `Misc` module to keep the Astlib API small. One of those users gets leaked through the module `Lexer` which shouldn't be public in the first place and also leaks the compiler-libs `Lexer` module directly. We've discussed the possiblity of removing the `Lexer` module from the public API. Sonja will check, using the opam-monorepo and rev-deps-script workflow, if that would break downstream users.
 
 We've also discussed other users in ppxlib of compiler-lib's `Misc` and how to get rid of them.
+
+Sonja also made several test binaries private that, being public, unintentionally get installed along with ppxlib in its last two versions (0.21.0 and 0.22.0).
