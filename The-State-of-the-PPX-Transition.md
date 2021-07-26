@@ -1,4 +1,4 @@
-## Issues `ppxlib` Was Facing
+## Issues `ppxlib` was Facing
 
 The issues we were facing and are tackling with our current plan are the following:
 
