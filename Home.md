@@ -9,7 +9,7 @@ Furthermore, there are some discuss.ocaml.org posts about the transition reflect
 - In June 2020, @jeremiedimino [explained how `OMP2` would look like and what the `OMP` major release would imply](https://discuss.ocaml.org/t/ocaml-migrate-parsetree-2-0-0/5991)
 - In August 2020, @jeremiedimino [announced the upcoming `OMP2` release and pointed out what the next steps would be](https://discuss.ocaml.org/t/ppx-omp-2-0-0-and-next-steps/6231)
 - In February 2021, @NathanReb [announced the release of the `ppxlib` version containing the AST bump to `4.12` and explained our workflow of sending patch PRs to PPXs we'd break](https://discuss.ocaml.org/t/ppxlib-0-22-an-update-on-the-state-of-ppx/7296)
-- July 2021: @pitag-ha is about to summarize the transition in detail and give an update on its state
+- In July 2021, @pitag-ha [summarized the transition in detail and give an update on its state](https://discuss.ocaml.org/t/an-update-on-the-state-of-the-ppx-ecosystem-and-ppxlib-s-transition/8200)
 
 
 
