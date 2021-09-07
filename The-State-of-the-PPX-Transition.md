@@ -18,7 +18,7 @@ The first part works towards continuous cross-compiler compatibility (Issue 1. a
 
 1. Moving the `OMP` driver and other `OMP` features from `OMP` to `ppxlib`. That was done in August 2020, and it introduced `OMP2`. This was the start of having the PPX ecosystem split into the two incompatible worlds of `OMP1` PPXs on one hand and `ppxlib` PPXs on the other hand.
 2. Reducing the `compiler-libs` usage in `ppxlib` as much as possible to keep `Astlib` minimal. That has been completed over time.
-3. Implementing a [`ppxlib` internal version of `Astlib`](https://github.com/ocaml-ppx/ppxlib/blob/master/astlib/astlib.ml) as a layer between `ppxlib` and the compiler. This is currently (July 2021) the state on our main branch, but it hasn't been released yet.
+3. Implementing a [`ppxlib` internal version of `Astlib`](https://github.com/ocaml-ppx/ppxlib/blob/master/astlib/astlib.ml) as a layer between `ppxlib` and the compiler. The first ppxlib version containing `Astlib` is 0.23.0.
 4. Working on an upstream version of `Astlib` for the compiler and adapting the tooling to update the AST migration logic to the compiler. That's next on our ToDo list.
 5. Discussing the upstream version and the workflow to update the AST migrations with the compiler developers, with the aim to upstream it.
 6. Simultaneously to upstreaming `Astlib`, implementing the logic to use our internal `Astlib` on old compilers and the upstream `Astlib` on new compilers into `ppxlib`.
