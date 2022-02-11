@@ -20,3 +20,4 @@ Apart from that, Sonja has started creating the ppx-universe for the 4.14 bump a
 
 Aya has been refining the `make` deriver by turning optional record fields into optional function arguments and adding support for `[@main]` annotations. She has also started to integrate a good error reporting flow, i.e. to embed errors instead of raising. She'll finish that and work on the last two features for `make`: turning list record fields into optional function arguments and supporting `[@default]` attributes.
 
+Furthermore, @tatchi has opened a PR at `ppx_import` that will improve `ppx_import`'s syntax by lifting the AST level at which the `ppx_import` extension node is attached! Once that work is merged and released (which, of course, will take its time) and some time has passed for `ppx_import` users to adapt, ppxlib can drop its special `ppx_import` extension node context.
