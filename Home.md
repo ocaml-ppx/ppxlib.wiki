@@ -19,7 +19,7 @@ Dev meetings
 
 We've come back to having regular video conference meetings. Now they're on a bi-weekly basis.
 
-- [28/02/2022](dev-meeting-20220228)
+- [23/02/2022](dev-meeting-20220223)
 - [09/02/2022](dev-meeting-20220209)
 - [26/01/2022](dev-meeting-20220126)
 
