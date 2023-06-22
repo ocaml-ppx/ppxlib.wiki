@@ -18,7 +18,7 @@ Dev meetings
 We have frequent developer meetings. Since the beginning of 2023, they are monthly, every third Tuesday of the month at 4 pm CET. Here're the meeting notes:
 
 - [22/06/2023](Dev meeting 22 06 2023)
-- [16/05/2023](Dev meeting 16 05 2023)
+- [16/05/2023](Dev meeting May 16th 2023)
 - [19/04/2023](Dev meeting 19 04 2023)
 - [23/02/2022](dev-meeting-20220223)
 - [09/02/2022](dev-meeting-20220209)
