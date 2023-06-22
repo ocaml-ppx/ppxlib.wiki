@@ -1,31 +1,25 @@
 Welcome to the ppx wiki!
 
-The Status of `ppxlib`'s Transition
+`ppxlib`'s Transition
 ------------
 
-We are currently following a multi-step plan to keep the PPX ecosystem up-to-date without the need for coordination with the compiler devs. You can find that plan's contents and its current status on [our wiki page about it](https://github.com/ocaml-ppx/ppxlib/wiki/The-State-of-the-PPX-Transition). We are keeping that wiki page up-to-date.
+We are following a multi-step plan to keep the PPX ecosystem up-to-date without coordinating with the compiler devs. You can find that plan's contents and its current status on [our wiki page about it](https://github.com/ocaml-ppx/ppxlib/wiki/The-State-of-the-PPX-Transition).
  
 Furthermore, there are some discuss.ocaml.org posts about the transition reflecting the situation at the time they were written:
-- In June 2020, @jeremiedimino [explained how `OMP2` would look like and what the `OMP` major release would imply](https://discuss.ocaml.org/t/ocaml-migrate-parsetree-2-0-0/5991)
-- In August 2020, @jeremiedimino [announced the upcoming `OMP2` release and pointed out what the next steps would be](https://discuss.ocaml.org/t/ppx-omp-2-0-0-and-next-steps/6231)
-- In February 2021, @NathanReb [announced the release of the `ppxlib` version containing the AST bump to `4.12` and explained our workflow of sending patch PRs to PPXs we'd break](https://discuss.ocaml.org/t/ppxlib-0-22-an-update-on-the-state-of-ppx/7296)
 - In July 2021, @pitag-ha [summarized the transition in detail and give an update on its state](https://discuss.ocaml.org/t/an-update-on-the-state-of-the-ppx-ecosystem-and-ppxlib-s-transition/8200)
-
-
+- In February 2021, @NathanReb [announced the release of the `ppxlib` version containing the AST bump to `4.12` and explained our workflow of sending patch PRs to PPXs we'd break](https://discuss.ocaml.org/t/ppxlib-0-22-an-update-on-the-state-of-ppx/7296)
+- In August 2020, @jeremiedimino [announced the upcoming `OMP2` release and pointed out what the next steps would be](https://discuss.ocaml.org/t/ppx-omp-2-0-0-and-next-steps/6231)
+- In June 2020, @jeremiedimino [explained how `OMP2` would look like and what the `OMP` major release would imply](https://discuss.ocaml.org/t/ocaml-migrate-parsetree-2-0-0/5991)
 
 
 Dev meetings
 ------------
 
-We've come back to having regular video conference meetings. Now they're on a bi-weekly basis.
+We have frequent developer meetings. Since the beginning of 2023, they are monthly, every third Tuesday of the month at 4 pm CET. Here're the meeting notes:
 
 - [23/02/2022](dev-meeting-20220223)
 - [09/02/2022](dev-meeting-20220209)
 - [26/01/2022](dev-meeting-20220126)
-
-
-Formerly, we had a video conference meeting every week.
-
 - [06/05/2021](dev-meeting-20210506)
 - [22/04/2021](dev-meeting-20210422)
 - [01/04/2021](dev-meeting-20210402)
