@@ -105,3 +105,7 @@ There are a few pending reviews on Ppxlib. We're keeping maintenance time at min
 
 <span style="color:green"><ins>Action-point</ins></span> for before next dev meeting:
 Before the meeting, one of us goes through the open PRs / unanswered issues to get an overview over the work. Then, during the meeting, we assign all of them. "Assign" means doing one fo the following two: Say we currently don't have time _or_ review/respond properly.
+
+### Next meeting
+
+We won't have a meeting in August, so the next meeting will be in September.
