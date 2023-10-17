@@ -1,117 +1,68 @@
 ## Agenda
 
-- 0.31.0 release:
-    - Good timing: OCaml 5.1 has just been released. Now our 5.1 support bug fix is due.
-    - The release will also unblock `ppx_trace`.
-  - Changelog description: What's worth highlighting?
-    - The bug fix.
-    - Opting in to unused code warnings (new cli-flag).
-    - What else?
-  - Which PRs should we merge before the release?
-  - Who of us takes care of the release?
-- OCaml `trunk` support:
-    - Let's discuss https://github.com/ocaml-ppx/ppxlib/pull/451
-    - We also need `ocaml-compiler-libs` compat: https://github.com/janestreet/ocaml-compiler-libs/pull/9.
-- Bump OCamlformat:
-    - https://github.com/ocaml-ppx/ppxlib/pull/455
-    - Let's discuss the `trunk` branch maintenance burden also wrt upgrading ocamlformat.
-    - An ocamlformat bump is good motivation to merge all PRs first 😎
-        - Which PRs need review?
-- Discussion about each open PR:
-    - Add tests for parsing longident's with . Should we close it? Merge it?
-    - cumbersome flag attributes: PE thinks we should merge it
-    - Replace Caml with Stdlib
-- Deprecation of OMP (`ocaml-migrate-parsetree`)
-  - Let's briefly discuss the "plan":
-    - We write a communication on discuss.  
-    - No further compiler support.
-    - Deprecation as a tool in [the Platform](https://ocaml.org/docs/platform): We move it from Sustain stage to Deprecate Stage.
 
+ - State of OMP deprecation.
+ - New compiler parsetree changes:
+     - https://github.com/ocaml/ocaml/pull/12391
+     - https://github.com/ocaml/ocaml/pull/12639
+    - ?
+- Open PRs on ppxlib.
+- (Is it viable to try to stay in sync with OCaml trunk?)
+- (If there’s a lot of time left and nobody is in a hurry, we might also chat about ppxlib in general and meta-programming approaches in other languages.)
 
 ## Present
 
-- [x] Sonja
-- [x] Paul-Elliot
-- [x] Carl
-- [x] Burnley
+- [x] Sonja / @pitag-ha
+- [x] Paul-Elliot / @panglesd
+- [x] Florian / @Octachron
 
 ## Notes
 
-### `trunk` support
+### Things related to the compiler
 
-Currently, two repos need to be pinned to compile Ppxlib with OCaml `trunk`: `ocaml-compiler-libs` and Ppxlib itself.
+Florian came to the meeting, which was a great opportunity to discuss things related to the compiler in more detail :tada:
 
-#### ocaml-compiler-libs PR
+#### Recent compiler parsetree changes
 
-We need the [PR on ocaml-compiler-libs](https://github.com/janestreet/ocaml-compiler-libs/pull/9) to be merged and released.
+We've discussed three recent compiler parsetree changes: The [parsing: Attach a location to the RHS of Ptyp_alias](https://github.com/ocaml/ocaml/pull/12639) change, the [Add parameter location information to parsetree/typedtree](https://github.com/ocaml/ocaml/pull/12391) change and the change for syntactic function arity.
 
-<span style="color:green;"><ins>Action-point</ins></span> Carl: Carl looks into who at Jane Street can do that.
+The [parsing: Attach a location to the RHS of Ptyp_alias](https://github.com/ocaml/ocaml/pull/12639) change isn't a problem from a Ppxlib perspective. It just adds a location to a node that didn't hava a location before. We don't have migrations for it yet, though.
 
-#### Ppxlib migrations
+<span style="color:green;"><ins>Action-point</ins></span> Paul-Elliot: Ask Jules, the author of the compiler PR, if he can write the migrations.
 
-There are two new Parsetree changes for which Ppxlib needs migrations.
+The [Add parameter location information to parsetree/typedtree](https://github.com/ocaml/ocaml/pull/12391) change is good news for us: It makes it a lot easier to get the locations right in the migrations for the parsetree change adding syntactic function arity.
 
-##### Open local types
+For the syntactic function arity change, we already have a PR with migrations , but haven't merged it into the `trunk-support` branch yet, because it's lacking tests. That branch is meant to be used on own risk, so we'll merge the migrations without tests.
 
-[What we discussed on the PR](https://github.com/ocaml-ppx/ppxlib/pull/451#issuecomment-1725194837) sounds good to everyone:
-> It's not necessary to spend time improving those migrations. With the current migrations, the lack of local open types support will only be there before we bump the AST to 5.2. That will be at the end of the 5.2 RC phase / beginning of 5.2 stable release. Before getting into those release phases, people tend to only test and benchmark trunk on existing code. So before those release phases, it's important that we make Ppxlib compatible with 5.2 for existing code, but we don't need to support its new syntax features. Once the new compiler is stably released, we bump the AST and people will be able to use the new compiler features -including local open types- in conjunction with Ppxlib.
+<span style="color:green;"><ins>Action-point</ins></span>: Merge PR adding migrations for  syntactic arity parsetree change.
 
-##### Syntactic arity support
+Sonja was also wondering if that change might break the semantics of PPXs without breaking them syntactically. Both Florian and Paul-Elliot have confirmed that that's nothing we need to worry about, since the change clearly modifies the `fun` node in a way that should be captured on any pattern matching. However, we do need to pay special attention in the 5.2 AST bump, since we're expecting this change to break a lot of PPXs (syntactically).
 
-At Jane Street, they're already looking into bumping the AST for this change. It will be interesting to know what the impact on their PPXs will be.
+#### Ppxlib AST bumps
 
-On our side: Same argumentation as for Open local types: The down -> up round-trip doesn't matter much. What we really want to be careful about is the up -> down round-trip. Also, that round-trip doesn't happen yet, it will happen once we bump the AST, i.e. when 5.2 gets released. Ideally, we'd add tests for the up -> down round-trip and fix the migrations now, also to ask the compiler PR author for help now that the change is fresh on his mind. However, due to lack of time:
+The topic whether or not to bump the Ppxlib AST to 5.1 has come up again. However, the take-away is still the same: OCaml 5.1 didn't introduce any new syntax features that are reflected in the parsetree. Florian confirmed this, pointing out that the 5.1 syntax features are only reflected in the parser, e.g. by adding support for some new sugar syntax. The point of bumping the AST is to support new syntax features reflected in the parsetree. So bumping the AST to 5.1 wouldn't have any value. Instead, we'll wait for 5.2 and bump it then.
 
-<span style="color:green;"><ins>Action-point</ins></span> now Sonja or Paul-Elliot: Merge the PR as is.
-
-<span style="color:green;"><ins>Action-point</ins></span> later: Come up with a test workflow to test the up -> down round-trip before bumping the AST. It should be possible to get the up -> down migrations done "manually", i.e. with `Select_ast`.
+We're expecting the 5.2 bump to break quite a few PPXs because of the syntactic function arity change. Florian has mentioned that it might also contain syntax support for effects! That would be great for us, since it's a lot better to bundle two big changes in one bump than having two consecutive bumps in which we break the same PPXs again.
 
 
-### 0.31.0 release:
+#### Ppxlib maintainer and compiler maintainer interaction
 
-Sonja takes care of it this time. Next time, it's Paul-Elliot.
+Given that we still haven't upstreamed Astlib to the compiler, compiler parsetree changes are PRs on the compiler and the corresponding parsetree migrations are PRs on Ppxlib. From a Ppxlib maintainer perspective, it would be a good rule that the compiler maintainers wait merging the compiler PR until we've written the migrations. That way, we make sure any merged parsetree change admits migrations.
 
-Highlights for the release notes:
-- The bug fix.
-- Opting in to unused code warnings (new cli-flag).
-- Support for `path_arg` argument
-
-Also write on discuss about the newunused code warnings flg.
-
-No PRs need to be merged before releasing.
-
-<span style="color:green;"><ins>Action-points</ins></span> Sonja cuts the release, writes the ocaml.org release notes with the discussed highlights and, if time, writes about the opting in to unused code warnings on discuss.
-
-### Open PRs
-
-After the release, we'll take care of the PRs that have piled up. General PRs:
-
-<span style="color:green;"><ins>Action-point</ins></span> Paul-Elliot rebases and merges https://github.com/ocaml-ppx/ppxlib/pull/408.
-
-<span style="color:green;"><ins>Action-point</ins></span> Carl rebases and merges https://github.com/ocaml-ppx/ppxlib/pull/445
-
-We've discussed two more PRs:
-- https://github.com/ocaml-ppx/ppxlib/pull/427. That PR contains a breaking change. We can have a quick look at the current ppx-universe if people would be affected, but we think we can merge it. We'll need to be extra careful in the next release then.
-- https://github.com/ocaml-ppx/ppxlib/pull/111. This PR has been open forever. It adds tests. Why don't we just merge it?
-
-<span style="color:green;"><ins>Action-point</ins></span> anyone: Have a quick look at and then merge https://github.com/ocaml-ppx/ppxlib/pull/427 and https://github.com/ocaml-ppx/ppxlib/pull/111.
-
-For the two error reporting PRs: Burnley and Paul-Elliot have worked on updating the documentation reflecting the change.
-
-<span style="color:green;"><ins>Action-point</ins></span> Paul-Elliot finishes updating the errpr reporting documentation.
-
-<span style="color:green;"><ins>Action-point</ins></span> Burnley reviews that change
-
-<span style="color:green;"><ins>Action-point</ins></span> Paul-Elliot merges the two PRs, possibly after pinging Sonja and her reviewing
+Florian agrees with this in general. However, he's also pointed out that every rule has an exception and for very big PRs, it can make sense to merge the change and to potentially fix it in a later PR. That's what happened for the arity change and hasn't been any problem :thumbsup: 
 
 
-### Deprecation of OMP (`ocaml-migrate-parsetree`)
 
-We've discussed what [the Platform](https://ocaml.org/docs/platform) is.
+### State of OMP deprecation
 
-We've agreed to finally deprecate OMP by doing the following:
- - We communicate about it on discuss to make sure our impression that the whole community is behind it is right.
- - No further compiler support.
- - Deprecation as a tool in the Platform: We move it from Sustain stage to Deprecate Stage.
+We've felt ready to deprecate OMP ever since with `ppx_import`, one of the last opam packges depending on OMP was ported to Ppxlib. However, for one reason or another, we've never gotten the deprecation through. Now, it seems like the whole community is behind it, and we'll most likely deprecate it instead of adding OCaml 5.1 support.
 
-<span style="color:green;"><ins>Action-point</ins></span> Sonja takes care of this
+We've written a [discuss post](https://discuss.ocaml.org/t/rfc-deprecating-ocaml-migrate-parsetree-in-favor-of-ppxlib-also-as-a-platform-tool/13240) with a lot of context about the deprecation and asking for potential feedback from the community. Nobody has objected or commented in another way.
+
+We've also discussed why OMP is getting packaged on some distributions. We don't know, but it seems historical. OMP won't be compatible with new compilers anymore, so if OMP doesn't get removed from the distribution, it will block bumping the OCaml system version to a newer version. We'll reach out giving a heads-up about the upcoming deprecation and incompatibility.
+
+<span style="color:green;"><ins>Action-points</ins></span> Sonja: Reach out to Debian, Fedora and Arch package managers. Give a last heads-up on discuss. Depcretate OMP.
+
+### Open PRs on ppxlib.
+
+There are no new PRs since the last meeting, so there's nothing new to discuss :sunglasses: 
