@@ -6,6 +6,7 @@ Welcome to the ppx wiki!
 We are following a multi-step plan to keep the PPX ecosystem up-to-date without coordinating with the compiler devs. You can find that plan's contents and its current status on [our wiki page about it](https://github.com/ocaml-ppx/ppxlib/wiki/The-State-of-the-PPX-Transition).
  
 Furthermore, there are some discuss.ocaml.org posts about the transition reflecting the situation at the time they were written:
+- In October 2023, @pitag-ha [gave a historic summary when giving space for feedback and objections to the community wrt the deprecation of ocaml-migrate-parsetree](https://discuss.ocaml.org/t/deprecating-ocaml-migrate-parsetree-in-favor-of-ppxlib-also-as-a-platform-tool/13240)
 - In July 2021, @pitag-ha [summarized the transition in detail and give an update on its state](https://discuss.ocaml.org/t/an-update-on-the-state-of-the-ppx-ecosystem-and-ppxlib-s-transition/8200)
 - In February 2021, @NathanReb [announced the release of the `ppxlib` version containing the AST bump to `4.12` and explained our workflow of sending patch PRs to PPXs we'd break](https://discuss.ocaml.org/t/ppxlib-0-22-an-update-on-the-state-of-ppx/7296)
 - In August 2020, @jeremiedimino [announced the upcoming `OMP2` release and pointed out what the next steps would be](https://discuss.ocaml.org/t/ppx-omp-2-0-0-and-next-steps/6231)
