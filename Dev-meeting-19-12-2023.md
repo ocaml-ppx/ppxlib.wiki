@@ -18,6 +18,7 @@
 ### 0.32.0 release
 
 The addition to the `Attribute` API to [add support for flags](https://github.com/ocaml-ppx/ppxlib/pull/408/files) is important enough to cut a release. We've noticed the changelog entry of that change is wrong.
+
 <span style="color:green;"><ins>Action-point</ins></span> Paul-Elliot: Fix the changelog (done) .
 
 It's not a blocker, but it would be amazing to merge the PRs that improve the error handling before the release. @NathanReb has offered to review before the release :tada:
@@ -26,6 +27,7 @@ It's not a blocker, but it would be amazing to merge the PRs that improve the er
 
 For that release, we need some extra caution: We've introduced a change, that's theoretically breaking since the release: We've [replaced `Caml` with `Stdlib`](https://github.com/ocaml-ppx/ppxlib/pull/427/files). We're not expecting to break anyone for real, but we'll pay extra attention to the opam-repo CI.
 Side-note: The changelog entry of the `Caml` -> `Stdlib` change is in the wrong section.
+
 <span style="color:green;"><ins>Action-point</ins></span> Paul-Elliot: Fix the changelog (done) .
 
 ### Change of philosophy of `trunk` support
