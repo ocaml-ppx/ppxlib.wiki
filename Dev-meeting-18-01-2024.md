@@ -76,7 +76,7 @@ Nathan is working on allowing dune to use ppx without using `ppx_deriving_inline
 As a quick summary, the dune repo will contain preprocessed versions of the source files that use ppx. The dune bootstrapper knows to use those versions in place of the original source file
 if they are available. Building dune in development requires having ppxlib and the set of ppx installed as for any other projects. The preprocessed versions are kept up to date by dune's developpers and CI.
 
-Dune is a very specific use case because it cannot depend on ppxlib. This approach is not meant to be made accessible to other users. The reason why Sonja wants to discuss this is that she's already heard twice the opinion (not from ppxlib maintainers) that it would be nice to make it accessible to others (once implemented).
+Dune is a very specific use case because it cannot depend on ppxlib. This approach is not meant to be made accessible to other users. The reason why Sonja wants to discuss this is that she's already heard twice the opinion (not from ppxlib maintainers) that it would be nice to make it accessible to others (once implemented) and she's quite skeptical.
 
 
 #### Convenience
