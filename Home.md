@@ -21,6 +21,7 @@ We have frequent developer meetings. Since the beginning of 2023, they are month
 - To remember, you can [add the monthly event to your Google calendar](https://calendar.google.com/calendar/event?action=TEMPLATE&tmeid=Y2gyYmZpcWt0cWI2dGgzNGFqczhxZWhyZHBfMjAyMzA2MjBUMTYwMDAwWiBjXzlhMWJiOWVlYmQzNjM5YTJkYjgyNjhjMzZhMjZkZjViMmQ4N2VmY2JhZjM5YTJjMGEyZDE0YzlhY2JkMTJlNmZAZw&tmsrc=c_9a1bb9eebd3639a2db8268c36a26df5b2d87efcbaf39a2c0a2d14c9acbd12e6f%40group.calendar.google.com&scp=ALL)
 
 Here're the meeting notes of past meetings:
+- [16/01/2023](Dev-meeting-16-01-2024)
 - [19/12/2023](Dev-meeting-19-12-2023)
 - [21/11/2023](Dev-meeting-21-11-2023)
 - [17/10/2023](Dev-meeting-19-09-2023)
