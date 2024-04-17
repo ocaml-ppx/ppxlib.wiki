@@ -26,13 +26,13 @@
 
 ## Attendees
 
-- [x] Nathan /@NathanReb
-- [x] Patrick / @patricoferris
-- [x] Paul-Elliot / @panglesd
-- [x] Sonja / @pitag-ha
-- Shon / @shonfeder
-- Lubega Simon / @lubegasimon
-- Moazzam Moriani / @moazzammoriani
+- [x] Nathan / [@NathanReb](https://github.com/NathanReb)
+- [x] Patrick / [@patricoferris](https://github.com/patricoferris)
+- [x] Paul-Elliot / [@panglesd](https://github.com/panglesd)
+- [x] Sonja / [@pitag-ha](https://github.com/pitag-ha)
+- Shon / [@shonfeder](https://github.com/shonfeder)
+- Lubega Simon / [@lubegasimon](https://github.com/lubegasimon)
+- Moazzam Moriani / [@moazzammoriani](https://github.com/moazzammoriani)
 
 
 ## Notes
