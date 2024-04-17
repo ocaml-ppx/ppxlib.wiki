@@ -32,7 +32,7 @@
 - [x] Sonja / @pitag-ha
 - Shon / @shonfeder
 - Lubega Simon / @lubegasimon
-- Moazzam
+- Moazzam Moriani / @moazzammoriani
 
 
 ## Notes
