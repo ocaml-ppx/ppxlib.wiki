@@ -21,6 +21,7 @@ We have frequent developer meetings. Since the beginning of 2023, they are month
 - To remember, you can [add the monthly event to your Google calendar](https://calendar.google.com/calendar/event?action=TEMPLATE&tmeid=Y2gyYmZpcWt0cWI2dGgzNGFqczhxZWhyZHBfMjAyMzA2MjBUMTYwMDAwWiBjXzlhMWJiOWVlYmQzNjM5YTJkYjgyNjhjMzZhMjZkZjViMmQ4N2VmY2JhZjM5YTJjMGEyZDE0YzlhY2JkMTJlNmZAZw&tmsrc=c_9a1bb9eebd3639a2db8268c36a26df5b2d87efcbaf39a2c0a2d14c9acbd12e6f%40group.calendar.google.com&scp=ALL)
 
 Here're the meeting notes of past meetings:
+- [28/05/2024](https://github.com/ocaml-ppx/ppxlib/wiki/Dev-Meeting-2024-05-28)
 - [16/04/2024](https://github.com/ocaml-ppx/ppxlib/wiki/Dev-Meeting-2024-04-16)
 - [22/03/2024](Dev-meeting-22-03-2024)
 - [19/02/2024](Dev-meeting-19-02-2024)
