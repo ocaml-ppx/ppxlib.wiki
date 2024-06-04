@@ -111,5 +111,5 @@ We still need to look into how and where it is still used, in particular there m
 This is not an urgent matter and the most important part of the work is done but at least we can start seriously looking into this now.
 
 <span style=color:green><ins>Action-points</ins></span>:
-- Nathan to reach out to Simmo to see if he wants to do post the announce
+- Nathan to reach out to Simmo to see if he wants to do post the announce :heavy_check_mark: 
 - Nathan to post the announce otherwise.
