@@ -36,7 +36,7 @@ The release went smoothly and no changes were needed for 5.2 compat after the co
 The process of merging `trunk-support` into `main` could have used a bit more documentation but that won't be a problem anymore since we'll gradually add compiler support into `main`.
 
 <span style=color:green><ins>Action-points</ins></span>:
-- Nathan: Write an entry for the OCaml Changelog.
+- Nathan: Write an entry for the OCaml Changelog. :heavy_check_mark: 
 
 ### `trunk` support
 
