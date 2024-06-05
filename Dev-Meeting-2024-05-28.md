@@ -112,4 +112,4 @@ This is not an urgent matter and the most important part of the work is done but
 
 <span style=color:green><ins>Action-points</ins></span>:
 - Nathan to reach out to Simmo to see if he wants to do post the announce :heavy_check_mark: 
-- Nathan to post the announce otherwise.
+- Nathan to post the announce otherwise. :heavy_check_mark: 
