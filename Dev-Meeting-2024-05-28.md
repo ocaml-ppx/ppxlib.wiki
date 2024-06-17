@@ -53,7 +53,7 @@ We'll need documentation and/or scripts to assist with releases. Since we're add
 One downside of having the trunk support on main is that if we introduce breaking changes, it will make it harder to test new compilers with ppxlib. We rarely introduce breaking changes outside of AST bumps which generally happens right after a compiler release and we do the extra work to fix our reverse dependencies. All in all it shouldn't be too hard to deal with but it might require a bit of discipline on our side.
 
 <span style=color:green><ins>Action-points</ins></span>:
-- Nathan to add CI scripts to build with trunk
+- Nathan to add CI scripts to build with trunk :heavy_check_mark: 
 - Nathan to look into adding pings to parsetree touching PRs on the compiler
 
 ### Unused code/type/module warnings countermeasures
@@ -95,7 +95,7 @@ This whole discussion also lead to the question of whether generated code should
 
 <span style=color:green><ins>Action-points</ins></span>:
 - Mathieu: Implement the approach (via a new flag on the user side with 2 or 4 values) we've discussed and update his PR.
-- Nathan/Mathieu: Try approach. Nathan also update his branch.
+- Nathan/Mathieu: Try approach. Nathan also update his branch. :heavy_check_mark: 
 - Nathan: Poke Carl to find out where at Jane Street the silencing of the warning is needed needed (to decide)
 
 ### `ppx_deriving`, `ppx_deriving_yojson`
