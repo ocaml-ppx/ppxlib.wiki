@@ -44,5 +44,5 @@ A good first fix for this is that opam-repo-ci adds better timeout handling supp
 
 ### 5.2 AST Bump
 
-There is now a [draft PR](https://github.com/ocaml-ppx/ppxlib/pull/514) bumping the AST to OCaml 5.2.0! Included in this work was the development of a prototype reverse dependency CI which showed just how much this change might break (in particular with the new handling of function arities that has landed in OCaml)[https://github.com/ocaml/ocaml/pull/12236].
+There is now a [draft PR](https://github.com/ocaml-ppx/ppxlib/pull/514) bumping the AST to OCaml 5.2.0! Included in this work was the development of a prototype reverse dependency CI which showed just how much this change might break [in particular with the new handling of function arities that has landed in OCaml](https://github.com/ocaml/ocaml/pull/12236).
 
