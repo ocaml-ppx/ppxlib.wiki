@@ -1,4 +1,4 @@
-In ppxlib `0.36.0` the internal AST was [bumped from 4.14 to 5.2](https://github.com/ocaml-ppx/ppxlib/pull/514). The changes to the AST are describe below which should help ppx authors upgrade to the latest ppxlib.
+In ppxlib `0.36.0` the internal AST was [bumped from 4.14 to 5.2](https://github.com/ocaml-ppx/ppxlib/pull/514). The changes to the AST are described below which should help ppx authors upgrade to the latest ppxlib.
 
 ## Functions
 
