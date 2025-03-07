@@ -46,6 +46,72 @@ function A -> ... | B -> ...
 Pexp_function([], _, Pfunction_cases ([case A; case B]))
 ```
 
+### Changes to Ast_builder and metaquot
+
+In ppxlib `0.36.0`, functions from `Ast_builder` will help ppx authors produce maximum arity functions. Functions from `Ast_helper` will not do this.
+
+```ocaml
+let ast_helper_func arg body =
+  Ast_helper.Exp.fun_ Nolabel None (ppat_var (str arg)) body
+
+let ast_helper_expr = ast_helper_func "x" (ast_helper_func "y" (eapply (evar "Int.equal") [ evar "x"; evar "y" ]))
+```
+
+Here we recreate our helper function to create function expressions using `Ast_helper.Exp.fun_` instead. We can now show the difference between the `expr` expression and the `add_helper_expr` expression.
+
+```ocaml
+# pp_expr add_expr;;
+Pexp_function
+  ( [ { pparam_loc = __loc
+      ; pparam_desc = Pparam_val ( Nolabel, None, Ppat_var "x")
+      }
+    ; { pparam_loc = __loc
+      ; pparam_desc = Pparam_val ( Nolabel, None, Ppat_var "y")
+      }
+    ]
+  , None
+  , Pfunction_body
+      (Pexp_apply
+         ( Pexp_ident (Ldot ( Lident "Int", "add"))
+         , [ ( Nolabel, Pexp_ident (Lident "x"))
+           ; ( Nolabel, Pexp_ident (Lident "y"))
+           ]
+         ))
+  )
+- : unit = ()
+```
+
+Above, we see a function expression with arity _two_. Below, we see nested function expressions each with arity _one_.
+
+```ocaml
+# pp_expr ast_helper_expr;;
+Pexp_function
+  ( [ { pparam_loc = __loc
+      ; pparam_desc = Pparam_val ( Nolabel, None, Ppat_var "x")
+      }
+    ]
+  , None
+  , Pfunction_body
+      (Pexp_function
+         ( [ { pparam_loc = __loc
+             ; pparam_desc = Pparam_val ( Nolabel, None, Ppat_var "y")
+             }
+           ]
+         , None
+         , Pfunction_body
+             (Pexp_apply
+                ( Pexp_ident (Ldot ( Lident "Int", "equal"))
+                , [ ( Nolabel, Pexp_ident (Lident "x"))
+                  ; ( Nolabel, Pexp_ident (Lident "y"))
+                  ]
+                ))
+         ))
+  )
+- : unit = ()
+```
+
+Metaquot will do the sort of thing for all versions of the compiler.
+
 ## Local Module Opens for Types
 
 Another feature added in OCaml `5.2.0` was the ability to locally open modules in type definitions. 
