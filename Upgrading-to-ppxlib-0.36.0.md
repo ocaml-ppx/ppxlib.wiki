@@ -51,13 +51,20 @@ Pexp_function([], _, Pfunction_cases ([case A; case B]))
 In ppxlib `0.36.0`, functions from `Ast_builder` will help ppx authors produce maximum arity functions. Functions from `Ast_helper` will not do this.
 
 ```ocaml
+(* Building functions with Ast_builder *)
+let func arg body =
+  pexp_fun Nolabel None (ppat_var (str arg)) body
+
+let add_expr = func "x" (func "y" (eapply (evar "Int.add") [ evar "x"; evar "y" ]))
+
+(* Building functions with Ast_helper *)
 let ast_helper_func arg body =
   Ast_helper.Exp.fun_ Nolabel None (ppat_var (str arg)) body
 
 let ast_helper_expr = ast_helper_func "x" (ast_helper_func "y" (eapply (evar "Int.equal") [ evar "x"; evar "y" ]))
 ```
 
-Here we recreate our helper function to create function expressions using `Ast_helper.Exp.fun_` instead. We can now show the difference between the `expr` expression and the `add_helper_expr` expression.
+The above snippet of code builds something akin to `fun x y -> Int.add x y` using `Ast_builder` and `Ast_helper`. If we print the simplified parsetree we can see that only the first coalesced the arity.
 
 ```ocaml
 # pp_expr add_expr;;
@@ -110,7 +117,7 @@ Pexp_function
 - : unit = ()
 ```
 
-Metaquot will do the sort of thing for all versions of the compiler.
+Metaquot will also favour building maximum arity functions (e.g. `[%expr fun x -> fun y -> x + y]` will be maximum arity). You should use the internal AST nodes in order to have more control over the arity of your functions if defaulting to the maximum arity is not desired.
 
 ## Local Module Opens for Types
 
