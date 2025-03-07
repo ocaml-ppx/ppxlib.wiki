@@ -36,7 +36,7 @@ fun x y z -> ...
 Pexp_function([x; y; z], _constraint, body)
 ```
 
-And the `body` is where we can either have _more_ expressions (`Pfunction_body expr`) or cases (`Pfunction_cases cases`). With the body able to express both expressions and cases, our `function` from before can be represented with an empty list of parameters follow bu the `Pfunction_cases` function body constructor.
+And the `body` is where we can either have _more_ expressions (`Pfunction_body expr`) or cases (`Pfunction_cases cases`). With the body able to express both expressions and cases, our `function` from before can be represented with an empty list of parameters follow by the `Pfunction_cases` function body constructor.
 
 ```ocaml
 (* Expression *)
