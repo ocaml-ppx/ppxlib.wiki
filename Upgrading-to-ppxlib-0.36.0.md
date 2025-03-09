@@ -119,6 +119,8 @@ Pexp_function
 
 Metaquot will also favour building maximum arity functions (e.g. `[%expr fun x -> fun y -> x + y]` will be maximum arity). You should use the internal AST nodes in order to have more control over the arity of your functions if defaulting to the maximum arity is not desired.
 
+Additionally, some functions have changed in `Ast_builder`. Function names in `Ast_builder` match the AST node names, for example `pexp_apply` will create a `Pexp_apply` node. Since `Pexp_function` now represents all functions and not just the special pattern-matching case, `pexp_function` now builds full functions and not just ones with cases. When upgrading, your easiest path is to replace your calls to `pexp_function` with calls to `pexp_function_cases`. 
+
 ## Local Module Opens for Types
 
 Another feature added in OCaml `5.2.0` was the ability to locally open modules in type definitions. 
