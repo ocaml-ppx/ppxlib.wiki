@@ -134,3 +134,36 @@ type t = Local_open_coming of M.(t)
 ```
 
 This has a `Ptyp_open (module_identifier, core_type)` AST node. Just like normal module opens this does create some syntactic ambiguity about where things come from inside the parentheses.
+
+## Value Binding Constraints
+
+Thanks to @lukstafi for suggesting this update.
+
+Value bindings have a new record field: `pvb_constraint`. Since OCaml 5.2, whenever a value binding also has a type constraint, that information is held in this field. For example:
+
+```ocaml
+let v : int = 1
+```
+
+Will have the following parsetree representation:
+
+```
+[ Pstr_value
+    ( Nonrecursive
+    , [ { pvb_pat = Ppat_var "i"
+        ; pvb_expr = Pexp_constant (Pconst_integer ( "1", None))
+        ; pvb_constraint =
+            Some
+              (Pvc_constraint
+                 { locally_abstract_univars = []
+                 ; typ = Ptyp_constr ( Lident "int", [])
+                 })
+        ; pvb_attributes = __attrs
+        ; pvb_loc = __loc
+        }
+      ]
+    )
+]
+```
+
+In versions of OCaml before 5.2, the same code would make use of the `Ppat_constraint` pattern node. Concretely, when upgrading you should use `Ast_builder` to build an expression with (or without, by default) a type constraint on the value binding where possible. Any pattern-matching on the `value_binding` record that does not use a wildcard (`_`) pattern will need to match on the `pvb_constraint` field too.
