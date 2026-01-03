@@ -121,6 +121,19 @@ Metaquot will also favour building maximum arity functions (e.g. `[%expr fun x -
 
 Additionally, some functions have changed in `Ast_builder`. Function names in `Ast_builder` match the AST node names, for example `pexp_apply` will create a `Pexp_apply` node. Since `Pexp_function` now represents all functions and not just the special pattern-matching case, `pexp_function` now builds full functions and not just ones with cases. When upgrading, your easiest path is to replace your calls to `pexp_function` with calls to `pexp_function_cases`. 
 
+## Ast_pattern
+
+We have not, as of this update, added any function to help users migrate from `pexp_function` in the `Ast_pattern` module. In the meantime, the following snippet should suffice for matching on any form of "cases":
+
+```ocaml
+let pexp_all_cases =
+    let open Ast_pattern in
+    single_expr_payload @@
+    alt
+      (pexp_function drop drop (pfunction_cases __ drop drop) |> map1 ~f:(fun cases -> (None, cases)))
+      (pexp_match __ __ |> map2 ~f:(fun e cases -> (Some e, cases)))
+```
+
 ## Local Module Opens for Types
 
 Another feature added in OCaml `5.2.0` was the ability to locally open modules in type definitions. 
